@@ -96,6 +96,7 @@ Berikut merupakan beberapa file dokumentasi yang berkaitan dengan pembuatan prog
 - Laporan: "Laporan" (./laporan)
 
 5. Link Video Presentasi
+https://drive.google.com/file/d/1qJFIOP_czKUEx8UZzG9_tECtbBd_YSEz/view?usp=drive_link
 
 Berikut merupakan tautan video presentasi mengenai proyek Sistem Pengelolaan dan Pencatatan Aktivitas Olahraga Sederhana:
 
