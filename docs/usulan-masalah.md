@@ -1,31 +1,63 @@
+### USULAN MASALAH
+
 Judul Proyek: Sistem Pengelolaan dan Pencatatan Aktivitas Olahraga Sederhana
 
-1. Masalah:
-   Berolahraga secara rutin merupakan salah satu cara untuk menjaga kebugaran tubuh. Namun, dalam praktiknya, pengelolaan jadwal dan pencatatan aktivitas olahraga, khususnya Push Up, Sit Up, dan Skipping, sering kali belum dilakukan secara terstruktur. Akibatnya, pengguna mengalami kesulitan dalam mengetahui jumlah pengulangan, durasi latihan, serta riwayat aktivitas olahraga yang telah dilakukan. Oleh karena itu, diperlukan sebuah program sederhana berbasis terminal yang dapat membantu mengatur jadwal dan mencatat aktivitas olahraga secara sistematis.
+1. Identifikasi Masalah
 
-2. Pengguna:
-   Target pengguna program ini adalah diri sendiri, dengan tujuan membangun kebiasaan dan meningkatkan konsistensi dalam berolahraga. Program ini berfungsi sebagai alat bantu pencatatan mandiri untuk mengelola serta memantau aktivitas olahraga harian, khususnya Push Up, Sit Up, dan Skipping.
+   Berolahraga secara rutin merupakan salah satu cara untuk menjaga kebugaran tubuh. Namun, dalam pelaksanaannya, pencatatan aktivitas olahraga sering kali tidak dilakukan secara teratur. Hal ini dapat menyebabkan kesulitan dalam mengetahui jenis olahraga yang telah dilakukan, jumlah pengulangan, serta durasi latihan setiap harinya.
+   Oleh karena itu, diperlukan sebuah program sederhana yang dapat membantu mengelola dan mencatat aktivitas olahraga agar lebih terstruktur dan mudah dipantau.
 
-3. Bukti Konteks:
-   Berdasarkan pengalaman pribadi dalam melakukan aktivitas olahraga, pengaturan jadwal dan pencatatan hasil latihan merupakan hal penting untuk menjaga konsistensi berolahraga. Selama ini, pencatatan aktivitas olahraga belum dilakukan secara terstruktur. Akibatnya, informasi mengenai jumlah pengulangan, durasi latihan, dan riwayat olahraga terkadang sulit diketahui kembali.
+2. Pengguna Program
 
-4. Solusi dan Manfaat:
-   Solusi yang ditawarkan adalah mengembangkan program berbasis terminal menggunakan bahasa pemrograman C sebagai sistem pengelolaan dan pencatatan aktivitas olahraga. Program ini menyediakan fitur untuk menambahkan data aktivitas, menampilkan seluruh riwayat olahraga, mencari aktivitas berdasarkan jenis olahraga, mengurutkan data berdasarkan durasi latihan, serta menampilkan ringkasan aktivitas olahraga. Program diharapkan dapat membantu pengguna mengelola jadwal, mengetahui hasil latihan, dan memantau riwayat aktivitas olahraga secara lebih teratur.
+   Pengguna program ini adalah diri saya sendiri sebagai individu yang ingin mengelola dan mencatat aktivitas olahraga secara sederhana, khususnya Push Up, Sit Up, dan Skipping.
 
-5. Batasan:
-   Program ini berfokus pada tiga jenis olahraga, yaitu Push Up, Sit Up, dan Skipping. Aktivitas olahraga dibagi menjadi dua sesi dalam sehari, yaitu pagi dan sore. Setiap sesi memiliki batas total durasi maksimal 10 menit, sehingga keseluruhan aktivitas dalam satu sesi tidak boleh melebihi batas tersebut. Data yang dikelola meliputi ID aktivitas, jenis olahraga, tanggal pelaksanaan, waktu latihan, jumlah pengulangan gerakan, dan durasi latihan. Pengelolaan aktivitas mencakup pencatatan, penampilan riwayat, pencarian, pengurutan, dan penyajian ringkasan data olahraga.
+3. Bukti dan Konteks Permasalahan
 
-6. Rencana Data:
-   Data yang digunakan untuk mencatat dan mengelola aktivitas olahraga meliputi:
-   - Jenis olahraga (Push Up, Sit Up, atau Skipping).
-   - Tanggal pelaksanaan olahraga.
-   - Waktu latihan (pagi atau sore).
-   - Jumlah pengulangan gerakan.
-   - Durasi latihan dalam menit.
-   Data aktivitas olahraga akan disimpan menggunakan array of struct dengan kapasitas minimal 20 data dan menyediakan minimal 5 data contoh untuk demonstrasi. Program juga akan melakukan validasi agar total durasi seluruh aktivitas dalam satu sesi tidak melebihi 10 menit.
+   Permasalahan ini didasarkan pada kebutuhan pribadi dalam mengatur dan mencatat aktivitas olahraga yang dilakukan setiap pagi selama 30 menit. Waktu tersebut dibagi menjadi tiga jenis aktivitas, yaitu Push Up selama 10 menit, Sit Up selama 10 menit, dan Skipping selama 10 menit. Pencatatan diperlukan agar informasi mengenai jenis olahraga, tanggal, jumlah pengulangan, dan durasi latihan dapat diketahui serta dilihat kembali.
 
-7. Rencana Sorting:
-   Pengurutan data aktivitas olahraga dilakukan berdasarkan durasi latihan, mulai dari durasi terpendek hingga terpanjang. Pengurutan ini bertujuan memudahkan pengguna melihat dan membandingkan durasi aktivitas olahraga yang telah dicatat.
+4. Solusi yang Diusulkan
 
-8. Rencana Searching:
-   Pencarian data aktivitas olahraga dilakukan berdasarkan jenis olahraga, yaitu Push Up, Sit Up, atau Skipping. Fitur ini bertujuan memudahkan pengguna menemukan riwayat aktivitas olahraga tertentu tanpa harus memeriksa seluruh data secara manual.
+   Solusi yang diusulkan adalah membuat program berbasis bahasa C dengan judul Sistem Pengelolaan dan Pencatatan Aktivitas Olahraga Sederhana.
+   Program ini dirancang untuk membantu pengguna dalam:
+   - Menambahkan catatan aktivitas olahraga.
+   - Menampilkan riwayat aktivitas olahraga.
+   - Mencari aktivitas berdasarkan jenis olahraga.
+   - Mengurutkan aktivitas berdasarkan durasi latihan dari yang terkecil hingga terbesar.
+   - Menampilkan ringkasan aktivitas olahraga, seperti jumlah aktivitas, total pengulangan, dan total durasi latihan.
+
+5. Batasan Program
+
+   Agar program tetap sederhana dan sesuai dengan materi yang dipelajari dalam mata kuliah Algoritma dan Pemrograman, batasan program ditentukan sebagai berikut:
+   - Program hanya mencatat tiga jenis olahraga, yaitu Push Up, Sit Up, dan Skipping.
+   - Aktivitas olahraga dilakukan setiap pagi dengan total durasi 30 menit.
+   - Setiap jenis olahraga memiliki durasi tetap selama 10 menit.
+   - Setiap jenis olahraga hanya dapat dicatat satu kali pada tanggal yang sama.
+   - Data yang dicatat meliputi ID, jenis olahraga, tanggal, jumlah pengulangan, dan durasi latihan.
+   - Program memiliki kapasitas maksimal sebanyak 20 data aktivitas.
+   - Program dijalankan melalui terminal menggunakan bahasa pemrograman C.
+
+6. Rencana Data yang Digunakan
+
+   Data aktivitas olahraga akan disimpan menggunakan "struct" dan array dalam bahasa C.
+
+   Atribut data yang digunakan meliputi: 
+   Atribut| Keterangan
+    ID| Nomor identitas aktivitas
+   Jenis| Jenis olahraga
+   Hari| Tanggal aktivitas
+   Bulan| Bulan aktivitas
+   Tahun| Tahun aktivitas
+   Pengulangan| Jumlah pengulangan latihan
+   Durasi| Lama aktivitas dalam menit
+
+   Kapasitas array ditentukan sebanyak 20 data aktivitas dengan 5 data awal sebagai contoh.
+
+7. Rencana Sorting
+
+   Proses pengurutan data dilakukan berdasarkan durasi aktivitas olahraga, mulai dari durasi terkecil hingga terbesar.
+   Algoritma yang digunakan adalah Bubble Sort, yaitu metode pengurutan dengan membandingkan dua data yang berdekatan dan menukarnya apabila urutannya belum sesuai.
+
+8. Rencana Searching
+
+   Proses pencarian data dilakukan berdasarkan jenis olahraga yang dipilih pengguna, yaitu Push Up, Sit Up, atau Skipping.
+   Algoritma yang digunakan adalah Linear Search, yaitu metode pencarian dengan memeriksa data satu per satu hingga aktivitas dengan jenis olahraga yang dicari ditemukan atau seluruh data selesai diperiksa.

@@ -1,265 +1,193 @@
 #include <stdio.h>
-#include <string.h>
+#define MAX 20
 
-#define MAKS 20
-
-// Struktur data olahraga
-struct Olahraga {
-    int id;
-    char jenis[20];
-    char tanggal[20];
-    char sesi[10];
-    int pengulangan;
-    int durasi;
+struct Aktivitas {
+    int id, jenis, hari, bulan, tahun, pengulangan, durasi;
 };
 
-// Fungsi menampilkan menu
-void menu() {
-    printf("\n===== MENU OLAHRAGA =====\n");
-    printf("1. Tambah Aktivitas\n");
-    printf("2. Tampilkan Aktivitas\n");
-    printf("3. Cari Aktivitas\n");
-    printf("4. Urutkan Durasi\n");
-    printf("5. Ringkasan Olahraga\n");
-    printf("0. Keluar\n");
-    printf("=========================\n");
+struct Aktivitas data[MAX] = {
+    {1,1,1,12,2026,20,10}, {2,2,1,12,2026,20,10}, 
+    {3,3,1,12,2026,30,10}, {4,1,2,12,2026,25,10},
+    {5,2,2,12,2026,25,10}
+};
+int jumlah = 5;
+
+void namaOlahraga(int jenis) {
+    if (jenis == 1) printf("Push Up");
+    else if (jenis == 2) printf("Sit Up");
+    else if (jenis == 3) printf("Skipping");
 }
 
-// Fungsi menambah data
-void tambah(struct Olahraga data[], int *jumlah) {
-    int jenis, sesi, total = 0;
+int validasiTanggal(int h, int b, int t) {
+    int maks;
+    if (t < 1 || b < 1 || b > 12 || h < 1) return 0;
+    if (b == 2) {
+        maks = 28;
+        if (t % 400 == 0 || (t % 4 == 0 && t % 100 != 0))
+            maks = 29;
+    } else if (b == 4 || b == 6 || b == 9 || b == 11)
+        maks = 30;
+    else
+        maks = 31;
+    return h <= maks;
+}
 
-    if (*jumlah >= MAKS) {
-        printf("Data sudah penuh!\n");
+void tampilMenu() {
+    printf("\n=== MENU OLAHRAGA ===\n");
+    printf("1. Tambah Aktivitas\n2. Tampilkan Aktivitas\n");
+    printf("3. Cari Aktivitas\n4. Urutkan Durasi\n");
+    printf("5. Ringkasan Olahraga\n0. Keluar\nPilih menu: ");
+}
+
+void tambahAktivitas() {
+    int jenis, h, b, t, ulang, i;
+
+    if (jumlah >= MAX) {
+        printf("Data penuh!\n");
         return;
     }
 
-    struct Olahraga baru;
-
-    baru.id = *jumlah + 1;
-
-    printf("\nPilih Jenis Olahraga:\n");
-    printf("1. Push Up\n");
-    printf("2. Sit Up\n");
-    printf("3. Skipping\n");
-    printf("Pilihan: ");
+    printf("1. Push Up\n2. Sit Up\n3. Skipping\nPilih jenis: ");
     scanf("%d", &jenis);
 
-    if (jenis == 1)
-        strcpy(baru.jenis, "Push Up");
-    else if (jenis == 2)
-        strcpy(baru.jenis, "Sit Up");
-    else if (jenis == 3)
-        strcpy(baru.jenis, "Skipping");
-    else {
-        printf("Jenis olahraga tidak valid!\n");
+    if (jenis < 1 || jenis > 3) {
+        printf("Jenis tidak valid!\n");
         return;
     }
 
-    printf("Tanggal (DD-MM-YYYY): ");
-    scanf("%19s", baru.tanggal);
+    printf("Tanggal (hari bulan tahun): ");
+    scanf("%d%d%d", &h, &b, &t);
 
-    printf("\nPilih Sesi:\n");
-    printf("1. Pagi\n");
-    printf("2. Sore\n");
-    printf("Pilihan: ");
-    scanf("%d", &sesi);
-
-    if (sesi == 1)
-        strcpy(baru.sesi, "Pagi");
-    else if (sesi == 2)
-        strcpy(baru.sesi, "Sore");
-    else {
-        printf("Sesi tidak valid!\n");
+    if (!validasiTanggal(h, b, t)) {
+        printf("Tanggal tidak valid!\n");
         return;
     }
 
-    printf("Jumlah pengulangan: ");
-    scanf("%d", &baru.pengulangan);
-
-    printf("Durasi (menit): ");
-    scanf("%d", &baru.durasi);
-
-    if (baru.pengulangan <= 0 ||
-        baru.durasi <= 0 || baru.durasi > 10) {
-        printf("Jumlah atau durasi tidak valid!\n");
-        return;
-    }
-
-    // Menghitung total durasi pada tanggal dan sesi yang sama
-    for (int i = 0; i < *jumlah; i++) {
-        if (strcmp(data[i].tanggal, baru.tanggal) == 0 &&
-            strcmp(data[i].sesi, baru.sesi) == 0) {
-            total += data[i].durasi;
+    for (i = 0; i < jumlah; i++) {
+        if (data[i].jenis == jenis && data[i].hari == h &&
+            data[i].bulan == b && data[i].tahun == t) {
+            printf("Aktivitas sudah dicatat!\n");
+            return;
         }
     }
 
-    if (total + baru.durasi > 10) {
-        printf("Total durasi sesi tidak boleh lebih dari 10 menit!\n");
+    printf("Jumlah pengulangan: ");
+    scanf("%d", &ulang);
+
+    if (ulang <= 0) {
+        printf("Pengulangan harus lebih dari 0!\n");
         return;
     }
 
-    data[*jumlah] = baru;
-    (*jumlah)++;
+    data[jumlah].id = jumlah + 1;
+    data[jumlah].jenis = jenis;
+    data[jumlah].hari = h;
+    data[jumlah].bulan = b;
+    data[jumlah].tahun = t;
+    data[jumlah].pengulangan = ulang;
+    data[jumlah].durasi = 10;
+    jumlah++;
 
     printf("Aktivitas berhasil ditambahkan!\n");
 }
 
-// Fungsi menampilkan data
-void tampilkan(struct Olahraga data[], int jumlah) {
+void tampilAktivitas() {
+    int i;
+
     if (jumlah == 0) {
-        printf("Belum ada data olahraga!\n");
+        printf("Belum ada aktivitas!\n");
         return;
     }
 
-    printf("\n===== RIWAYAT OLAHRAGA =====\n");
-
-    for (int i = 0; i < jumlah; i++) {
-        printf("\nID: %d\n", data[i].id);
-        printf("Jenis: %s\n", data[i].jenis);
-        printf("Tanggal: %s\n", data[i].tanggal);
-        printf("Sesi: %s\n", data[i].sesi);
-        printf("Pengulangan: %d kali\n", data[i].pengulangan);
-        printf("Durasi: %d menit\n", data[i].durasi);
+    for (i = 0; i < jumlah; i++) {
+        printf("\nID: %d\nOlahraga: ", data[i].id);
+        namaOlahraga(data[i].jenis);
+        printf("\nTanggal: %02d-%02d-%d\n",
+            data[i].hari, data[i].bulan, data[i].tahun);
+        printf("Pengulangan: %d kali\nDurasi: %d menit\n",
+            data[i].pengulangan, data[i].durasi);
     }
 }
 
-// Fungsi mencari data (Linear Search)
-void cari(struct Olahraga data[], int jumlah) {
-    int pilihan, ketemu = 0;
-    char target[20];
+void cariAktivitas() {
+    int jenis, i, ketemu = 0;
 
-    if (jumlah == 0) {
-        printf("Belum ada data untuk dicari!\n");
+    printf("1. Push Up\n2. Sit Up\n3. Skipping\nPilih jenis: ");
+    scanf("%d", &jenis);
+
+    if (jenis < 1 || jenis > 3) {
+        printf("Jenis tidak valid!\n");
         return;
     }
 
-    printf("\nCari Jenis Olahraga:\n");
-    printf("1. Push Up\n");
-    printf("2. Sit Up\n");
-    printf("3. Skipping\n");
-    printf("Pilihan: ");
-    scanf("%d", &pilihan);
-
-    if (pilihan == 1)
-        strcpy(target, "Push Up");
-    else if (pilihan == 2)
-        strcpy(target, "Sit Up");
-    else if (pilihan == 3)
-        strcpy(target, "Skipping");
-    else {
-        printf("Pilihan tidak valid!\n");
-        return;
-    }
-
-    for (int i = 0; i < jumlah; i++) {
-        if (strcmp(data[i].jenis, target) == 0) {
-            printf("\nDitemukan: %s\n", data[i].jenis);
-            printf("Tanggal: %s\n", data[i].tanggal);
-            printf("Sesi: %s\n", data[i].sesi);
-            printf("Pengulangan: %d\n", data[i].pengulangan);
-            printf("Durasi: %d menit\n", data[i].durasi);
+    for (i = 0; i < jumlah; i++) {
+        if (data[i].jenis == jenis) {
+            namaOlahraga(data[i].jenis);
+            printf("\nTanggal: %02d-%02d-%d\n",
+                data[i].hari, data[i].bulan, data[i].tahun);
+            printf("Pengulangan: %d kali\n", data[i].pengulangan);
             ketemu = 1;
         }
     }
 
-    if (ketemu == 0)
-        printf("Data tidak ditemukan!\n");
+    if (!ketemu) printf("Aktivitas tidak ditemukan!\n");
 }
 
-// Fungsi mengurutkan data (Bubble Sort)
-void urutkan(struct Olahraga data[], int jumlah) {
-    struct Olahraga sementara;
+void urutkanDurasi() {
+    int i, j;
+    struct Aktivitas temp;
 
-    if (jumlah == 0) {
-        printf("Belum ada data untuk diurutkan!\n");
-        return;
-    }
-
-    for (int i = 0; i < jumlah - 1; i++) {
-        for (int j = 0; j < jumlah - i - 1; j++) {
+    for (i = 0; i < jumlah - 1; i++) {
+        for (j = 0; j < jumlah - i - 1; j++) {
             if (data[j].durasi > data[j + 1].durasi) {
-                sementara = data[j];
+                temp = data[j];
                 data[j] = data[j + 1];
-                data[j + 1] = sementara;
+                data[j + 1] = temp;
             }
         }
     }
 
-    printf("Data berhasil diurutkan!\n");
-    tampilkan(data, jumlah);
+    printf("Data diurutkan berdasarkan durasi.\n");
+    tampilAktivitas();
 }
 
-// Fungsi ringkasan olahraga
-void ringkasan(struct Olahraga data[], int jumlah) {
-    int totalDurasi = 0;
-    int totalPengulangan = 0;
+void ringkasanAktivitas() {
+    int i, total = 0, durasi = 0;
+    int push = 0, sit = 0, skip = 0;
 
-    if (jumlah == 0) {
-        printf("Belum ada data olahraga!\n");
-        return;
+    for (i = 0; i < jumlah; i++) {
+        total += data[i].pengulangan;
+        durasi += data[i].durasi;
+
+        if (data[i].jenis == 1) push++;
+        else if (data[i].jenis == 2) sit++;
+        else skip++;
     }
 
-    for (int i = 0; i < jumlah; i++) {
-        totalDurasi += data[i].durasi;
-        totalPengulangan += data[i].pengulangan;
-    }
-
-    printf("\n===== RINGKASAN OLAHRAGA =====\n");
-    printf("Jumlah aktivitas: %d\n", jumlah);
-    printf("Total durasi: %d menit\n", totalDurasi);
-    printf("Total pengulangan: %d kali\n", totalPengulangan);
+    printf("\n=== RINGKASAN OLAHRAGA ===\n");
+    printf("Total aktivitas: %d\n", jumlah);
+    printf("Total pengulangan: %d kali\n", total);
+    printf("Total durasi: %d menit\n", durasi);
+    printf("Push Up: %d\nSit Up: %d\nSkipping: %d\n",
+        push, sit, skip);
 }
 
-// Program utama
 int main() {
-
-    struct Olahraga data[MAKS] = {
-        {1, "Push Up", "01-12-2026", "Pagi", 20, 3},
-        {2, "Sit Up", "01-12-2026", "Pagi", 15, 3},
-        {3, "Skipping", "01-12-2026", "Sore", 100, 5},
-        {4, "Push Up", "02-12-2026", "Pagi", 18, 2},
-        {5, "Sit Up", "02-12-2026", "Sore", 20, 4}
-    };
-
-    int jumlah = 5;
     int pilihan;
 
     do {
-        menu();
-
-        printf("Masukkan pilihan: ");
+        tampilMenu();
         scanf("%d", &pilihan);
 
         switch (pilihan) {
-            case 1:
-                tambah(data, &jumlah);
-                break;
-
-            case 2:
-                tampilkan(data, jumlah);
-                break;
-
-            case 3:
-                cari(data, jumlah);
-                break;
-
-            case 4:
-                urutkan(data, jumlah);
-                break;
-
-            case 5:
-                ringkasan(data, jumlah);
-                break;
-
-            case 0:
-                printf("Program selesai. Terima kasih!\n");
-                break;
-
-            default:
-                printf("Pilihan menu tidak tersedia!\n");
+            case 1: tambahAktivitas(); break;
+            case 2: tampilAktivitas(); break;
+            case 3: cariAktivitas(); break;
+            case 4: urutkanDurasi(); break;
+            case 5: ringkasanAktivitas(); break;
+            case 0: printf("Program selesai!\n"); break;
+            default: printf("Pilihan tidak valid!\n");
         }
-
     } while (pilihan != 0);
 
     return 0;
